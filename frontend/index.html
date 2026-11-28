@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oblivious Templates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <span class="wordmark">Oblivious Templates</span>
+    <button id="btn-tour" class="btn btn-sm btn-outline-dark">Take the tour</button>
+  </div>
+</header>
+
+<main class="container pb-5">
+  <section class="hero">
+    <h1>Buy one template. The vendor never learns which.</h1>
+    <p>Choose one design from a pair. The vendor sends you both, locked, but only the one you chose will open.
+       Watch what each side knows at every step.</p>
+  </section>
+
+  <!-- choose -->
+  <section id="sec-choose" class="panel" aria-labelledby="h-choose">
+    <h2 id="h-choose" class="h5">Pick your template</h2>
+    <div id="offers" class="seg mb-3" role="radiogroup" aria-label="Offer"></div>
+    <div id="choices" class="row g-3 mb-4" role="radiogroup" aria-label="Template"></div>
+
+    <div class="buy-row">
+      <div id="opt-bits">
+        <span class="small d-block mb-1">Group size
+          <span class="tip" tabindex="0" data-bs-toggle="tooltip" title="The size of the Diffie-Hellman group the maths runs in. Bigger is stronger but slower and sends more data.">?</span></span>
+        <div class="seg" role="radiogroup" aria-label="Group size">
+          <label class="seg-item"><input class="visually-hidden" type="radio" name="bits" value="2048" checked><span>2048-bit</span></label>
+          <label class="seg-item"><input class="visually-hidden" type="radio" name="bits" value="3072"><span>3072-bit</span></label>
+        </div>
+      </div>
+      <div class="buy-action">
+        <button id="btn-buy" class="btn btn-buy">Buy privately</button>
+        <div id="timings" class="small text-muted mt-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- progress + stage -->
+  <ol id="stepper" class="stepper" aria-label="Protocol progress">
+    <li data-step="1"><b>1</b> Vendor offers</li>
+    <li data-step="2"><b>2</b> You hide your choice</li>
+    <li data-step="3"><b>3</b> Vendor locks both</li>
+    <li data-step="4"><b>4</b> You open one</li>
+  </ol>
+
+  <section id="stage" class="stage" aria-label="What each side does and knows">
+    <div class="party buyer">
+      <h2 class="h5">You</h2>
+      <p class="where">Runs in your browser</p>
+      <div class="secrets">
+        <div class="secrets-title"><span data-icon="lock"></span> Private. Never sent.</div>
+        <div class="secret"><span>Your choice</span><b id="sec-c-val">-</b></div>
+        <div class="secret"><span>Random number b</span><b id="sec-b-val">-</b></div>
+      </div>
+      <ol id="buyer-log" class="events" aria-live="polite"></ol>
+    </div>
+
+    <div id="wire-col" class="party wire">
+      <h2 class="h5">The network</h2>
+      <p class="where">Everything an eavesdropper could see</p>
+      <div class="empty" id="wire-empty">Nothing sent yet. Press <b>Buy privately</b>.</div>
+      <ol id="wire-log" class="events" aria-live="polite"></ol>
+    </div>
+
+    <div class="party vendor">
+      <h2 class="h5">The vendor</h2>
+      <p class="where">Runs on the server and follows the rules, but is curious</p>
+      <div class="secrets">
+        <div class="secrets-title"><span data-icon="lock"></span> Private. Never sent.</div>
+        <div class="secret"><span>Random number a</span><b id="sec-a-val">-</b></div>
+        <div class="secret"><span>Your choice</span><b class="unknown">unknown</b></div>
+      </div>
+      <ol id="vendor-log" class="events" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- result boxes -->
+  <section id="sec-boxes" class="mt-4 d-none" aria-labelledby="h-boxes">
+    <h2 id="h-boxes" class="h5">What you received</h2>
+    <div id="boxes" class="row g-3"></div>
+  </section>
+
+  <!-- attacks -->
+  <section id="sec-attacks" class="panel mt-4" aria-labelledby="h-attacks">
+    <h2 id="h-attacks" class="h5">Try to break it</h2>
+    <p class="mb-3">Run five attacks against the live server: a curious vendor, a greedy buyer, bad inputs, tampering and replay.</p>
+    <button id="btn-attacks" class="btn btn-dark btn-sm">Run the attacks</button>
+    <div id="attack-out" class="mt-3" aria-live="polite"></div>
+  </section>
+
+  <!-- vendor record -->
+  <details id="sec-vendor" class="panel mt-4">
+    <summary class="h5 mb-0">Everything the vendor has recorded</summary>
+    <p class="small text-muted mt-3">The vendor stores only B. There is no column for your choice because it was never sent.</p>
+    <div class="table-responsive">
+      <table class="table table-sm small mb-2">
+        <thead><tr><th>Time</th><th>Session</th><th>Offer</th><th>Group</th><th>B (first digits)</th><th>Accepted</th></tr></thead>
+        <tbody id="vlog-body" class="mono"></tbody>
+      </table>
+    </div>
+    <button id="btn-vlog" class="btn btn-outline-secondary btn-sm">Refresh</button>
+  </details>
+</main>
+
+<div id="tour-card" class="card shadow d-none" role="dialog" aria-label="Guided tour">
+  <div class="card-body">
+    <div class="small text-muted" id="tour-step"></div>
+    <p id="tour-text" class="mb-2"></p>
+    <button id="tour-prev" class="btn btn-sm btn-outline-secondary">Back</button>
+    <button id="tour-next" class="btn btn-sm btn-dark">Next</button>
+    <button id="tour-close" class="btn btn-sm btn-link text-dark">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="ot-client.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

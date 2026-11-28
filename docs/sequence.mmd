@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant B as Buyer (browser, JS)
+    participant V as Vendor (Flask server)
+    B->>V: POST /api/ot/start {offer, group size}
+    Note over V: a <- random (single use)<br/>A = g^a
+    V-->>B: session_id, A
+    Note over B: check A in subgroup<br/>b <- random, choice c<br/>B = g^b (c=0) or A*g^b (c=1)
+    B->>V: POST /api/ot/choose {session_id, B}
+    Note over V: check B in subgroup<br/>k0 = HKDF(B^a), k1 = HKDF((B/A)^a)<br/>C0 = AES-GCM(k0, T0), C1 = AES-GCM(k1, T1)<br/>delete a
+    V-->>B: C0, C1
+    Note over B: kc = HKDF(A^b)<br/>decrypt C_c only; C_(1-c) fails (GCM tag)

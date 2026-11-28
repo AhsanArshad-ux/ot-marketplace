@@ -5,8 +5,8 @@ A digital-asset marketplace where a buyer gets **exactly one** template out of a
 vendor learns **nothing** about which one was chosen. Built on a **1-out-of-2 Diffie-Hellman Oblivious Transfer**
 (Chou-Orlandi style) over RFC 3526 MODP groups.
 
-- **Team:** _(names / roll numbers)_
-- **Live demo:** _(hosted URL)_  ·  **Repo:** _(GitHub URL)_
+- **Team:** Muhammad Ahsan (24i-2049), (teammate 2), (teammate 3)
+- **Live demo:** https://ot-marketplace.onrender.com  ·  **Repo:** https://github.com/AhsanArshad-ux/ot-marketplace
 
 ## 1. Protocol
 Group: safe prime `p = 2q+1` (RFC 3526, 2048 or 3072-bit), `g = 2` generating the order-`q` subgroup.

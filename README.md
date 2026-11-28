@@ -5,7 +5,7 @@ A digital-asset marketplace where a buyer gets **exactly one** template out of a
 vendor learns **nothing** about which one was chosen. Built on a **1-out-of-2 Diffie-Hellman Oblivious Transfer**
 (Chou-Orlandi style) over RFC 3526 MODP groups.
 
-- **Team:** Muhammad Ahsan (24i-2049), (teammate 2), (teammate 3)
+- **Team:** Muhammad Ahsan (24i-2049), Hassam Ali (24i-2115), Talal Naeem (24i-2053)
 - **Live demo:** https://ot-marketplace.onrender.com  ·  **Repo:** https://github.com/AhsanArshad-ux/ot-marketplace
 
 ## 1. Protocol
